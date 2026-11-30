@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Správa používateľov</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <script src="pouzivatelia.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Správa používateľov</h1>
+      <p>Heslá sa ukladajú iba ako bcrypt hash.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Registrácia</h2>
+      <form id="registraciaForm">
+        <input id="meno" type="text" placeholder="Meno a priezvisko" required>
+        <input id="email" type="email" placeholder="E-mail" required>
+        <input id="heslo" type="password" minlength="6" placeholder="Heslo (min. 6 znakov)" required>
+        <button type="submit">Registrovať používateľa</button>
+      </form>
+      <p id="sprava" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Zoznam zaregistrovaných používateľov</h2>
+      <div class="tabulka-obal">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Meno</th><th>E-mail</th><th>Akcia</th>
+            </tr>
+          </thead>
+          <tbody id="zoznamPouzivatelov"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

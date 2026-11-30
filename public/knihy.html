@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knižnica</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <script src="knihy.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Knižnica</h1>
+      <p>Knihy uložené v databáze kniznica_db.</p>
+    </header>
+
+    <section class="panel">
+      <h2 id="nadpisFormulara">Pridať knihu</h2>
+      <form id="formular">
+        <input id="nazov" type="text" placeholder="Názov" required>
+        <input id="autor" type="text" placeholder="Autor" required>
+        <input id="rok" type="number" placeholder="Rok" required>
+        <input id="cena" type="number" step="0.01" min="0"
+               placeholder="Cena (€)" required>
+        <button type="submit" id="ulozit">Pridať knihu</button>
+        <button type="button" id="zrusit" hidden>Zrušiť úpravu</button>
+      </form>
+      <p id="sprava" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Zoznam kníh</h2>
+
+      <!-- Cvičenie 10: filtrovanie a zoraďovanie -->
+      <div id="filterPanel">
+        <input id="hladatInput" type="text" placeholder="Hľadať názov alebo autora...">
+
+        <select id="zoraditSelect">
+          <option value="id">Zoradiť podľa: ID</option>
+          <option value="nazov">Názov</option>
+          <option value="autor">Autor</option>
+          <option value="rok">Rok vydania</option>
+          <option value="cena">Cena</option>
+        </select>
+
+        <select id="smerSelect">
+          <option value="ASC">Vzostupne (ASC)</option>
+          <option value="DESC">Zostupne (DESC)</option>
+        </select>
+
+        <button id="resetFilterBtn" type="button">Zrušiť filter</button>
+      </div>
+
+      <div class="tabulka-obal">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Názov</th><th>Autor</th>
+              <th>Rok</th><th>Cena (€)</th><th>Akcia</th>
+            </tr>
+          </thead>
+          <tbody id="zoznam"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

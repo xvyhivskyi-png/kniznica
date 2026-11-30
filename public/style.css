@@ -1,0 +1,145 @@
+:root {
+  --pozadie: #e9eee8;
+  --papier: #fbfcfa;
+  --text: #1d2a24;
+  --tlmeny: #5b6b62;
+  --zelena: #2f5d4a;
+  --zelena-hover: #244a3a;
+  --linka: #cdd8d0;
+  --cervena: #a33a2c;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pozadie: #141b17;
+    --papier: #1c2520;
+    --text: #e3ebe5;
+    --tlmeny: #9aaba1;
+    --zelena: #6fae90;
+    --zelena-hover: #86c2a5;
+    --linka: #2e3b34;
+    --cervena: #e07b6c;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--pozadie);
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.5;
+}
+
+/* Navigácia (topbar.html) */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--papier);
+  border-bottom: 1px solid var(--linka);
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+}
+.topbar a { color: var(--tlmeny); text-decoration: none; }
+.topbar a:hover { color: var(--zelena); }
+.topbar a.aktivny { color: var(--zelena); font-weight: 600; }
+#prihlasenyInfo { margin-left: auto; color: var(--zelena); }
+#prihlasenyInfo a { color: var(--tlmeny); }
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+}
+
+header h1 {
+  font-size: 2.6rem;
+  margin: 0;
+  color: var(--zelena);
+  letter-spacing: -0.01em;
+}
+header p { margin: 0.25rem 0 2rem; color: var(--tlmeny); }
+
+h2 { font-size: 1.2rem; margin: 0 0 1rem; }
+
+.panel {
+  background: var(--papier);
+  border-left: 4px solid var(--zelena);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.panel.uprava { border-left-color: #c08a2b; }
+
+form, #filterPanel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+}
+#filterPanel { margin-bottom: 1rem; }
+
+input, button, select {
+  font: inherit;
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+}
+
+input, select {
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--linka);
+  background: var(--pozadie);
+  color: var(--text);
+  border-radius: 4px;
+}
+input:disabled { opacity: 0.5; }
+
+button {
+  padding: 0.55rem 0.9rem;
+  border: none;
+  border-radius: 4px;
+  background: var(--zelena);
+  color: var(--papier);
+  cursor: pointer;
+}
+button:hover { background: var(--zelena-hover); }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--zelena);
+  outline-offset: 2px;
+}
+
+#zrusit, #resetFilterBtn {
+  background: transparent;
+  color: var(--tlmeny);
+  border: 1px solid var(--linka);
+}
+#zrusit:hover, #resetFilterBtn:hover { color: var(--text); border-color: var(--tlmeny); }
+
+#sprava, #vysledok { min-height: 1.5em; margin: 0.75rem 0 0; font-family: system-ui, sans-serif; }
+.ok { color: var(--zelena); }
+.chyba { color: var(--cervena); }
+
+.tabulka-obal { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+}
+th, td {
+  text-align: left;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--linka);
+}
+th { color: var(--tlmeny); font-weight: 600; }
+
+.akcia { white-space: nowrap; }
+.akcia button { padding: 0.3rem 0.6rem; margin-right: 0.3rem; font-size: 0.85rem; }
+.akcia .vymazat { background: transparent; color: var(--cervena); border: 1px solid var(--cervena); }
+.akcia .vymazat:hover { background: var(--cervena); color: var(--papier); }
+
+.prazdne { color: var(--tlmeny); text-align: center; padding: 1.5rem; }
