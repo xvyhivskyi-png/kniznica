@@ -9,19 +9,21 @@
   --cervena: #a33a2c;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --pozadie: #141b17;
-    --papier: #1c2520;
-    --text: #e3ebe5;
-    --tlmeny: #9aaba1;
-    --zelena: #6fae90;
-    --zelena-hover: #86c2a5;
-    --linka: #2e3b34;
-    --cervena: #e07b6c;
-    color-scheme: dark;
-  }
+/* Cvičenie 11: tmavý režim zapína tlačidlo, stav sa ukladá v localStorage */
+body.dark-mode {
+  --pozadie: #1e293b;
+  --papier: #273449;
+  --text: #f8fafc;
+  --tlmeny: #a7b4c6;
+  --zelena: #6fae90;
+  --zelena-hover: #86c2a5;
+  --linka: #475569;
+  --cervena: #e07b6c;
+  color-scheme: dark;
+  background-color: #1e293b;
+  color: #f8fafc;
 }
+body.dark-mode table { border-color: #475569; }
 
 * { box-sizing: border-box; }
 
@@ -48,8 +50,6 @@ body {
 .topbar a { color: var(--tlmeny); text-decoration: none; }
 .topbar a:hover { color: var(--zelena); }
 .topbar a.aktivny { color: var(--zelena); font-weight: 600; }
-#prihlasenyInfo { margin-left: auto; color: var(--zelena); }
-#prihlasenyInfo a { color: var(--tlmeny); }
 
 main {
   max-width: 900px;
@@ -143,3 +143,12 @@ th { color: var(--tlmeny); font-weight: 600; }
 .akcia .vymazat:hover { background: var(--cervena); color: var(--papier); }
 
 .prazdne { color: var(--tlmeny); text-align: center; padding: 1.5rem; }
+
+/* Cvičenie 11 */
+.topbar button { padding: 0.3rem 0.7rem; font-size: 0.85rem; }
+#stavPrihlasenia { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; color: var(--zelena); }
+#stavPrihlasenia a { color: var(--tlmeny); }
+#vystupyTlacidla { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+#vystupInfo { font-family: system-ui, sans-serif; color: var(--tlmeny); margin-top: 0; }
+#vymazatVrateneBtn { margin-top: 1rem; background: transparent; color: var(--cervena); border: 1px solid var(--cervena); }
+.akcia .pozicat { background: #2b5f8a; }

@@ -22,6 +22,9 @@ async function nacitajKnihy() {
 
   const params = new URLSearchParams({ hladat, zoradit, smer });
 
+  // Cvičenie 11: posledný filter si zapamätáme v localStorage
+  localStorage.setItem("poslednyFilter", JSON.stringify({ hladat, zoradit, smer }));
+
   try {
     const odpoved = await fetch("/api/knihy?" + params.toString());
     if (!odpoved.ok) throw new Error(await odpoved.text());
@@ -30,15 +33,15 @@ async function nacitajKnihy() {
     zoznam.innerHTML = "";
 
     if (knihy.length === 0) {
-      zoznam.innerHTML = '<tr><td colspan="6" class="prazdne">Žiadna kniha nezodpovedá filtru.</td></tr>';
+      zoznam.innerHTML = '<tr><td colspan="8" class="prazdne">Žiadna kniha nezodpovedá filtru.</td></tr>';
       return;
     }
 
     knihy.forEach(kniha => {
       const riadok = document.createElement("tr");
 
-      [kniha.id, kniha.nazov, kniha.autor,
-       kniha.rok, kniha.cena].forEach(hodnota => {
+      [kniha.id, kniha.nazov, kniha.autor, kniha.rok,
+       kniha.cena, kniha.kategoria, kniha.pocet_kusov].forEach(hodnota => {
         const bunka = document.createElement("td");
         bunka.textContent = hodnota;
         riadok.appendChild(bunka);
@@ -46,6 +49,7 @@ async function nacitajKnihy() {
 
       const akcia = document.createElement("td");
       akcia.className = "akcia";
+      akcia.appendChild(tlacidlo("Požičať", () => pozicajKnihu(kniha.id), "pozicat"));
       akcia.appendChild(tlacidlo("Upraviť", () => zacniUpravu(kniha)));
       akcia.appendChild(tlacidlo("−1 €", () => zmenCenu(kniha.id, -1)));
       akcia.appendChild(tlacidlo("+1 €", () => zmenCenu(kniha.id, 1)));
@@ -95,6 +99,18 @@ function ukonciUpravu() {
 }
 
 tlacidloZrusit.addEventListener("click", ukonciUpravu);
+
+// Cvičenie 11: požičanie knihy – server zistí používateľa z HttpOnly cookie
+async function pozicajKnihu(id) {
+  const res = await fetch("/api/vypozicky", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ kniha_id: id })
+  });
+  const msg = await res.text();
+  alert(msg);
+  if (res.ok) nacitajKnihy();
+}
 
 async function zmenCenu(id, zmena) {
   const odpoved = await fetch(`/api/knihy/${id}/cena`, {
@@ -161,5 +177,14 @@ document.getElementById("resetFilterBtn").addEventListener("click", () => {
   document.getElementById("smerSelect").value = "ASC";
   nacitajKnihy();
 });
+
+// Cvičenie 11: obnovenie posledného filtra z localStorage
+const poslednyFilter = localStorage.getItem("poslednyFilter");
+if (poslednyFilter) {
+  const { hladat, zoradit, smer } = JSON.parse(poslednyFilter);
+  document.getElementById("hladatInput").value = hladat || "";
+  document.getElementById("zoraditSelect").value = zoradit || "id";
+  document.getElementById("smerSelect").value = smer || "ASC";
+}
 
 nacitajKnihy();

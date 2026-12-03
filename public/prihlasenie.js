@@ -1,28 +1,29 @@
 const prihlasenieForm = document.getElementById("prihlasenieForm");
 const vysledokEl = document.getElementById("vysledok");
 
+// Stav prihlásenia zisťujeme zo servera (cookie user_id je HttpOnly,
+// JavaScript ju nevie prečítať cez document.cookie)
 function zobrazStavPrihlasenia() {
-  const ulozeny = sessionStorage.getItem("prihlasenyPouzivatel");
-  if (!ulozeny) return;
+  fetch("/api/me")
+    .then(res => (res.ok ? res.json() : null))
+    .then(data => {
+      if (!data || !data.prihlaseny) return;
 
-  const pouzivatel = JSON.parse(ulozeny);
-  vysledokEl.innerHTML = "";
+      vysledokEl.innerHTML = "";
+      const info = document.createElement("p");
+      info.className = "ok";
+      info.textContent = `Prihlásený používateľ: ${data.pouzivatel.meno} (${data.pouzivatel.email})`;
 
-  const info = document.createElement("p");
-  info.className = "ok";
-  info.textContent = `Prihlásený používateľ: ${pouzivatel.meno} (${pouzivatel.email})`;
+      const odhlasitBtn = document.createElement("button");
+      odhlasitBtn.type = "button";
+      odhlasitBtn.textContent = "Odhlásiť sa";
+      odhlasitBtn.onclick = () => {
+        fetch("/api/odhlasenie", { method: "POST" }).then(() => location.reload());
+      };
 
-  const odhlasitBtn = document.createElement("button");
-  odhlasitBtn.type = "button";
-  odhlasitBtn.textContent = "Odhlásiť sa";
-  odhlasitBtn.onclick = () => {
-    sessionStorage.removeItem("prihlasenyPouzivatel");
-    vysledokEl.innerHTML = "<p>Boli ste odhlásený.</p>";
-    if (typeof zobrazPrihlaseneho === "function") zobrazPrihlaseneho();
-  };
-
-  vysledokEl.appendChild(info);
-  vysledokEl.appendChild(odhlasitBtn);
+      vysledokEl.appendChild(info);
+      vysledokEl.appendChild(odhlasitBtn);
+    });
 }
 
 prihlasenieForm.addEventListener("submit", async event => {
@@ -50,10 +51,8 @@ prihlasenieForm.addEventListener("submit", async event => {
     return;
   }
 
-  sessionStorage.setItem("prihlasenyPouzivatel", JSON.stringify(data.pouzivatel));
-  prihlasenieForm.reset();
-  zobrazStavPrihlasenia();
-  if (typeof zobrazPrihlaseneho === "function") zobrazPrihlaseneho();
+  // Server nastavil HttpOnly cookie – obnovíme stránku, aby sa aktualizoval aj topbar
+  location.reload();
 });
 
 zobrazStavPrihlasenia();
